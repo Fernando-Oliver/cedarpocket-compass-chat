@@ -1,4 +1,4 @@
-markdown
+
 
 # Assistente Financeiro MCP
 
