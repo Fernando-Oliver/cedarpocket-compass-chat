@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All figures shown or given to the assistant come from `src/lib/sandbox-data.ts`; never hard-code amounts elsewhere. Why: one source keeps the screen and the assistant in agreement.
+- The assistant's prompt lives in `src/lib/assistant.server.ts` and model calls go through the `/api/chat` server route with `@lovable.dev/ai-gateway` (Responses surface, streamed as NDJSON). Why: prompts and the gateway key stay on the server.
+- Chat UI is composed from AI Elements in `src/components/ai-elements/`. Why: avoids duplicate hand-built chat primitives.
