@@ -1,48 +1,36 @@
-# Cedarpocket Compass Chat
+markdown
 
-Crie um aplicativo web em português chamado "Assistente Financeiro MCP", cenário banco.
+# Assistente Financeiro MCP
 
-É um chat onde o cliente conversa com o assistente do banco sobre contas, saldos, transações e padrões de gasto.
+Projeto final do bootcamp Bradesco - Agentes de IA: Do Zero à Prática (DIO).
 
-Use somente estes dados fictícios de sandbox:
+A ideia é levar o banco para onde o cliente já está: um chat em português onde o cliente pergunta sobre contas, saldos, transações e padrões de gasto, com dados buscados por MCP em vez de inventados.
 
-- Conta corrente Cedar Valley Bank Everyday Checking: saldo inicial US$ 5.800,25, 30 transações.
+App publicado: https://cedarpocket-compass-chat.lovable.app
 
-- Poupança Cedar Valley Bank Growth Savings: saldo inicial US$ 14.250,80, 30 transações.
+## Como foi feito
 
-- Categorias de saída: moradia/aluguel US$ 7.400,00; transferências automáticas US$ 7.500,00; mercado US$ 638,91; contas domésticas US$ 354,05; compras US$ 163,21; transporte US$ 83,12; alimentação fora US$ 56,20; assinaturas US$ 41,47.
+1. Conectei o Codex à documentação da Pluggy pelo servidor MCP `https://mcp.pluggy.ai/mcp` e consultei o que é um Item e os endpoints de Transactions, com fontes da documentação.
+2. Configurei o servidor MCP local da Plaid (`mcp-server-plaid`) no Codex, usando apenas o sandbox, com dados fictícios. Nenhuma conta bancária real foi conectada.
+3. Criei um Item de teste no sandbox e gerei duas contas fictícias (corrente e poupança), com 60 transações.
+4. Pedi tabelas de contas, saldos e transações por categoria, e três padrões de gasto.
+5. Levei a especificação ao Lovable, que gerou o chat do assistente no cenário banco.
+6. Publiquei o app e exportei o código para este repositório.
 
-- Entradas: salário US$ 22.800,00; depósitos para reserva US$ 2.850,00; depósitos para viagem US$ 1.600,00; juros US$ 134,59.
+## De onde vem cada dado
 
-- Padrões: aluguel repetido de US$ 1.850,00; transferências automáticas de US$ 500,00; mercado com média de US$ 127,78 por compra.
+- Documentação da Pluggy: servidor MCP remoto da Pluggy.
+- Contas, saldos e transações: sandbox da Plaid, dados fictícios.
+- Chat: gerado no Lovable a partir da especificação.
 
-O assistente deve responder perguntas sobre saldo, maior gasto, categorias e padrões usando apenas esses dados, sem inventar valores. Se perguntarem algo fora dos dados, deve dizer que não tem essa informação no sandbox.
+## Configuração MCP
 
-Mostre na tela um aviso visível: "Dados fictícios de sandbox. Não conecte conta bancária real."
+Pluggy Docs: servidor Streamable HTTP em `https://mcp.pluggy.ai/mcp`, sem chave.
 
-Inclua botões de perguntas rápidas: "Qual meu saldo?", "Qual meu maior gasto?", "Quais são meus padrões de gasto?".
+Plaid: servidor local STDIO no `config.toml` do Codex, com Client ID e Sandbox secret próprios (não versionados aqui).
 
-Visual limpo de banco digital, responsivo.
+## Aprendizado
 
-This project was built with [Lovable](https://lovable.dev).
+Aprendi na prática o que é MCP ligando o agente a ferramentas e dados, a diferença entre documentação (Pluggy) e dados de conta fictícia (Plaid sandbox), e depuração de verdade: a biblioteca da Plaid tinha atualizado e quebrado o servidor MCP, e precisei ler o erro e fixar a versão anterior para ele voltar a funcionar.
 
-**Live app**: https://cedarpocket-compass-chat.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/dc0aeb14-0e26-45a8-98fa-497c9d46da90).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Ainda estou aprendendo. Este projeto foi feito com ajuda do bootcamp e de IA, passo a passo.
